@@ -2,7 +2,7 @@ class Solution {
 public:
     int trap(vector<int>& height) {
         int n = height.size();
-        int lmax = 0, rmax = 0, total = 0;
+        int total = 0, lmax = 0, rmax = 0;
         int l = 0, r = n-1;
 
         while(l < r){
@@ -11,7 +11,7 @@ public:
                     total += lmax - height[l];
                 }
                 else{
-                    lmax = height[l];
+                    lmax = max(lmax, height[l]);
                 }
                 l++;
             }
@@ -20,7 +20,7 @@ public:
                     total += rmax - height[r];
                 }
                 else{
-                    rmax = height[r];
+                    rmax = max(rmax, height[r]);
                 }
                 r--;
             }
