@@ -16,8 +16,8 @@ public:
         for(char ch : s1){
             freq[ch-'a']++;
         }
-
         int windSize = m;
+
         for(int i=0; i<n; i++){
             int windIdx = 0, idx = i;
             int windfreq[26] = {0};
@@ -27,7 +27,6 @@ public:
                 idx++;
                 windIdx++;
             }
-
             if(isSame(freq, windfreq)) return true;
         }
         return false;
